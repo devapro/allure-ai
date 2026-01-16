@@ -1,0 +1,79 @@
+name: Analyze Allure Test Results
+
+on:
+  workflow_dispatch:
+    inputs:
+      archive_url:
+        description: 'URL or path to Allure results archive (.zip)'
+        required: true
+        type: string
+      allure_results_path:
+        description: 'Path to Allure results (if not using archive)'
+        required: false
+        type: string
+        default: './allure-results'
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Create .env file
+        run: |
+          cat > .env << EOF
+          OPENAI_API_KEY=${{ secrets.OPENAI_API_KEY }}
+          ALLURE_ARCHIVE_URL=${{ github.event.inputs.archive_url }}
+          ALLURE_RESULTS_PATH=${{ github.event.inputs.allure_results_path }}
+          SLACK_WEBHOOK_URL=${{ secrets.SLACK_WEBHOOK_URL }}
+          TELEGRAM_BOT_TOKEN=${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID=${{ secrets.TELEGRAM_CHAT_ID }}
+          JIRA_URL=${{ secrets.JIRA_URL }}
+          JIRA_TOKEN=${{ secrets.JIRA_TOKEN }}
+          JIRA_PROJECT_KEY=${{ secrets.JIRA_PROJECT_KEY }}
+          EOF
+
+      - name: Run Allure AI Analyzer
+        run: npm start
+
+      - name: Upload JSON Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: analysis-report-json
+          path: analysis-report.json
+          retention-days: 30
+
+      - name: Upload Markdown Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: analysis-report-markdown
+          path: analysis-report.md
+          retention-days: 30
+
+      - name: Comment PR with results (if PR)
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const markdown = fs.readFileSync('analysis-report.md', 'utf8');
+
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: markdown
+            });

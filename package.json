@@ -1,0 +1,38 @@
+{
+  "name": "allure-ai-analyzer",
+  "version": "1.0.0",
+  "description": "AI-powered Allure test report analyzer",
+  "main": "dist/index.js",
+  "scripts": {
+    "start": "npm run build && node dist/index.js",
+    "build": "tsc",
+    "dev": "ts-node src/index.ts",
+    "watch": "tsc --watch",
+    "analyze": "npm start",
+    "test": "echo \"Run your UI tests first\""
+  },
+  "keywords": [
+    "allure",
+    "testing",
+    "qa",
+    "ai",
+    "automation",
+    "typescript"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "adm-zip": "^0.5.10",
+    "axios": "^1.6.0",
+    "dotenv": "^16.3.1",
+    "node-telegram-bot-api": "^0.67.0"
+  },
+  "devDependencies": {
+    "@types/adm-zip": "^0.5.5",
+    "@types/node": "^20.10.0",
+    "@types/node-telegram-bot-api": "^0.64.13",
+    "nodemon": "^3.0.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  }
+}
