@@ -243,12 +243,6 @@ Beautiful formatted report with:
 Statistics:
 Total: 120 | Passed: 95 | Failed: 25 | Pass Rate: 79.17%
 
-Top Issues:
-• timeout: 15 tests - Increase timeout or optimize API
-• locator: 8 tests - Update element selectors
-• network: 2 tests - Check network stability
-```
-
 ### 4. Telegram Notification
 
 Formatted message with test statistics and top issues sent to your Telegram chat.
@@ -452,23 +446,6 @@ Configure only what you need in `.env`.
 - Verify bot token is correct
 - Check chat ID (use @userinfobot to get your chat ID)
 - Ensure bot is added to the chat
-
-## 💡 Ideas for Extension
-
-1. **Dashboard** - Web interface for viewing trends
-2. **ML Model** - Custom model for error classification
-3. **Auto-healing** - Automatic selector fixes
-4. **Screenshot Analysis** - AI analysis of failure screenshots
-5. **Performance Metrics** - Test performance analysis
-6. **Test Prioritization** - Prioritize tests for execution
-
-## 📝 License
-
-MIT
-
-## 🤝 Contributing
-
-Pull requests are welcome! For major changes, please open an issue first.
 
 ## 🧪 Testing
 
