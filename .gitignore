@@ -9,6 +9,7 @@ dist/
 .env
 
 # Reports
+results/
 analysis-report.json
 analysis-report.md
 

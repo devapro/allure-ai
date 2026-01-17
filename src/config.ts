@@ -13,7 +13,7 @@ export const config: AppConfig = {
   jiraUrl: process.env.JIRA_URL,
   jiraToken: process.env.JIRA_TOKEN,
   jiraProjectKey: process.env.JIRA_PROJECT_KEY || 'TEST',
-  outputPath: './analysis-report.json',
-  outputMarkdownPath: './analysis-report.md',
+  outputPath: './results/analysis-report.json',
+  outputMarkdownPath: './results/analysis-report.md',
   tempDir: './temp'
 };

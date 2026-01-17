@@ -1,17 +1,44 @@
-// Allure test result types
-export interface AllureStep {
-  name: string;
-  status: string;
-  statusDetails?: {
-    message?: string;
-  };
-  steps?: AllureStep[];
+// Allure Report test case types (from data/test-cases/*.json)
+export interface AllureTime {
+  start: number;
+  stop: number;
+  duration: number;
 }
 
 export interface AllureAttachment {
+  uid: string;
   name: string;
   source: string;
   type: string;
+  size?: number;
+}
+
+export interface AllureStep {
+  name: string;
+  time: AllureTime;
+  status: string;
+  steps: AllureStep[];
+  attachments: AllureAttachment[];
+  parameters: any[];
+  shouldDisplayMessage?: boolean;
+  stepsCount?: number;
+  attachmentsCount?: number;
+  hasContent?: boolean;
+  attachmentStep?: boolean;
+}
+
+export interface AllureTestStage {
+  status: string;
+  statusMessage?: string;
+  statusTrace?: string;
+  steps: AllureStep[];
+  attachments: AllureAttachment[];
+  parameters: any[];
+  shouldDisplayMessage?: boolean;
+  stepsCount?: number;
+  attachmentsCount?: number;
+  hasContent?: boolean;
+  attachmentStep?: boolean;
 }
 
 export interface AllureLabel {
@@ -19,28 +46,50 @@ export interface AllureLabel {
   value: string;
 }
 
-export interface AllureParameter {
+export interface AllureLink {
   name: string;
-  value: string;
+  url: string;
+  type: string;
 }
 
-export interface AllureStatusDetails {
-  message?: string;
-  trace?: string;
+export interface AllureRetry {
+  uid: string;
+  status: string;
+  statusDetails: string;
+  time: AllureTime;
 }
 
 export interface AllureResult {
-  uuid: string;
+  uid: string;
   name: string;
   fullName: string;
+  historyId?: string;
+  time: AllureTime;
   status: 'passed' | 'failed' | 'broken' | 'skipped';
-  statusDetails?: AllureStatusDetails;
-  start: number;
-  stop: number;
-  steps?: AllureStep[];
-  attachments?: AllureAttachment[];
-  parameters?: AllureParameter[];
-  labels?: AllureLabel[];
+  statusMessage?: string;
+  statusTrace?: string;
+  flaky: boolean;
+  newFailed: boolean;
+  newBroken: boolean;
+  newPassed: boolean;
+  retriesCount: number;
+  retriesStatusChange: boolean;
+  beforeStages: any[];
+  testStage: AllureTestStage;
+  afterStages: any[];
+  labels: AllureLabel[];
+  parameters: any[];
+  links: AllureLink[];
+  hidden: boolean;
+  retry: boolean;
+  extra?: {
+    severity?: string;
+    retries?: AllureRetry[];
+    categories?: any[];
+    tags?: string[];
+  };
+  source: string;
+  parameterValues: any[];
 }
 
 // Test result types
@@ -49,16 +98,16 @@ export interface TestResult {
   name: string;
   fullName: string;
   status: string;
-  statusDetails?: AllureStatusDetails;
-  time: {
-    start: number;
-    stop: number;
-    duration: number;
-  };
+  statusMessage?: string;
+  statusTrace?: string;
+  time: AllureTime;
   steps: AllureStep[];
   attachments: AllureAttachment[];
-  parameters: AllureParameter[];
+  parameters: any[];
   labels: AllureLabel[];
+  links: AllureLink[];
+  flaky: boolean;
+  retriesCount: number;
 }
 
 export interface FailedStep {
@@ -76,6 +125,7 @@ export interface TestFailure {
   steps: FailedStep[];
   screenshot: string | null;
   duration: number;
+  links: AllureLink[];
 }
 
 // Error grouping types

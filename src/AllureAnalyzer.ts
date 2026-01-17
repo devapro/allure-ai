@@ -4,7 +4,7 @@ import { ErrorAnalyzer } from './ErrorAnalyzer';
 import { ReportGenerator } from './ReportGenerator';
 import { NotificationService } from './NotificationService';
 import { JiraService } from './JiraService';
-import { AnalysisReport, AIAnalysis, AppConfig } from './types';
+import { AnalysisReport, AppConfig } from './types';
 
 export class AllureAnalyzer {
   private archiveHandler: ArchiveHandler;
@@ -36,6 +36,9 @@ export class AllureAnalyzer {
       // 2. AI analysis
       const testResults = this.parser.getTestResults();
       const failures = this.parser.getFailures();
+
+      console.log(`\n🔍 Found ${failures.length} failed tests out of ${testResults.length} total tests.`);
+
       const errorAnalyzer = new ErrorAnalyzer(this.config, testResults, failures);
       const analysis = await errorAnalyzer.analyzeFailuresWithAI();
 
@@ -56,7 +59,7 @@ export class AllureAnalyzer {
       await this.notificationService.sendToTelegram(report);
 
       // 5. Create Jira issues
-      //await this.jiraService.createIssues(report);
+      await this.jiraService.createIssues(report);
 
       console.log('\n✅ Analysis completed successfully!');
 

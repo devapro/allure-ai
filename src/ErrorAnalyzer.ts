@@ -39,7 +39,7 @@ export class ErrorAnalyzer {
 
       // Request to OpenAI API
       const requestData: OpenAIRequest = {
-        model: 'gpt-4',
+        model: 'gpt-4o',
         messages: [
           {
             role: 'system',

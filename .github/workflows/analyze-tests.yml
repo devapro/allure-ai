@@ -30,6 +30,9 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Build TypeScript
+        run: npm run build
+
       - name: Create .env file
         run: |
           cat > .env << EOF
@@ -52,7 +55,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: analysis-report-json
-          path: analysis-report.json
+          path: results/analysis-report.json
           retention-days: 30
 
       - name: Upload Markdown Report
@@ -60,7 +63,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: analysis-report-markdown
-          path: analysis-report.md
+          path: results/analysis-report.md
           retention-days: 30
 
       - name: Comment PR with results (if PR)
@@ -69,7 +72,7 @@ jobs:
         with:
           script: |
             const fs = require('fs');
-            const markdown = fs.readFileSync('analysis-report.md', 'utf8');
+            const markdown = fs.readFileSync('results/analysis-report.md', 'utf8');
 
             github.rest.issues.createComment({
               issue_number: context.issue.number,

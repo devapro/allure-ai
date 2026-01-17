@@ -60,80 +60,124 @@ fi
 # Create test allure-results directory if it doesn't exist
 if [ ! -d allure-results ]; then
     print_info "Creating test allure-results directory..."
-    mkdir -p allure-results
+    mkdir -p allure-results/data/test-cases
 fi
 
-# Check if allure-results has any files
-RESULT_COUNT=$(find allure-results -name "*-result.json" 2>/dev/null | wc -l | tr -d ' ')
+# Check if allure-results has the correct structure
+if [ ! -d allure-results/data/test-cases ]; then
+    print_info "Creating Allure report structure..."
+    mkdir -p allure-results/data/test-cases
+fi
+
+# Check if allure-results/data/test-cases has any files
+RESULT_COUNT=$(find allure-results/data/test-cases -name "*.json" 2>/dev/null | wc -l | tr -d ' ')
 
 if [ "$RESULT_COUNT" -eq "0" ]; then
-    print_info "No Allure results found in allure-results directory"
-    print_info "Creating sample test results for demonstration..."
+    print_info "No Allure report found in allure-results directory"
+    print_info "Creating sample Allure report for demonstration..."
 
-    # Create sample test results
-    cat > allure-results/sample-test-1-result.json << 'EOF'
+    # Create sample test case files in Allure report format
+    cat > allure-results/data/test-cases/test-1-passed.json << 'EOF'
 {
-  "uuid": "test-1",
+  "uid": "test-1",
   "name": "Login with valid credentials",
   "fullName": "tests.auth.test_login.test_valid_credentials",
+  "time": {"start": 1609459200000, "stop": 1609459205000, "duration": 5000},
   "status": "passed",
-  "start": 1609459200000,
-  "stop": 1609459205000,
-  "statusDetails": {},
-  "steps": [],
-  "attachments": [],
+  "flaky": false,
+  "newFailed": false,
+  "newBroken": false,
+  "newPassed": false,
+  "retriesCount": 0,
+  "retriesStatusChange": false,
+  "beforeStages": [],
+  "testStage": {
+    "status": "passed",
+    "steps": [],
+    "attachments": [],
+    "parameters": []
+  },
+  "afterStages": [],
+  "labels": [{"name": "package", "value": "tests.auth"}],
   "parameters": [],
-  "labels": []
+  "links": [],
+  "hidden": false,
+  "retry": false,
+  "source": "test-1-passed.json",
+  "parameterValues": []
 }
 EOF
 
-    cat > allure-results/sample-test-2-result.json << 'EOF'
+    cat > allure-results/data/test-cases/test-2-failed.json << 'EOF'
 {
-  "uuid": "test-2",
+  "uid": "test-2",
   "name": "Search product by name",
   "fullName": "tests.products.test_search.test_by_name",
+  "time": {"start": 1609459210000, "stop": 1609459245000, "duration": 35000},
   "status": "failed",
-  "start": 1609459210000,
-  "stop": 1609459245000,
-  "statusDetails": {
-    "message": "TimeoutError: Timeout 30000ms exceeded waiting for element",
-    "trace": "Error: Timeout 30000ms exceeded\n    at Timeout._onTimeout (/app/node_modules/playwright/lib/client/timeoutRunner.js:75:20)"
+  "statusMessage": "TimeoutError: Timeout 30000ms exceeded waiting for element",
+  "statusTrace": "Error: Timeout 30000ms exceeded\n    at Timeout._onTimeout (/app/node_modules/playwright/lib/client/timeoutRunner.js:75:20)",
+  "flaky": false,
+  "newFailed": true,
+  "newBroken": false,
+  "newPassed": false,
+  "retriesCount": 0,
+  "retriesStatusChange": false,
+  "beforeStages": [],
+  "testStage": {
+    "status": "failed",
+    "statusMessage": "TimeoutError: Timeout 30000ms exceeded waiting for element",
+    "statusTrace": "Error: Timeout 30000ms exceeded\n    at Timeout._onTimeout (/app/node_modules/playwright/lib/client/timeoutRunner.js:75:20)",
+    "steps": [
+      {"name": "Navigate to products page", "time": {"start": 1609459210000, "stop": 1609459215000, "duration": 5000}, "status": "passed", "steps": [], "attachments": [], "parameters": []},
+      {"name": "Enter search query", "time": {"start": 1609459215000, "stop": 1609459245000, "duration": 30000}, "status": "failed", "steps": [], "attachments": [], "parameters": []}
+    ],
+    "attachments": [],
+    "parameters": []
   },
-  "steps": [
-    {
-      "name": "Navigate to products page",
-      "status": "passed"
-    },
-    {
-      "name": "Enter search query",
-      "status": "failed",
-      "statusDetails": {
-        "message": "Element not found: input[name='search']"
-      }
-    }
-  ],
-  "attachments": [],
+  "afterStages": [],
+  "labels": [{"name": "package", "value": "tests.products"}],
   "parameters": [],
-  "labels": []
+  "links": [{"name": "JIRA-123", "url": "https://jira.example.com/browse/JIRA-123", "type": "issue"}],
+  "hidden": false,
+  "retry": false,
+  "source": "test-2-failed.json",
+  "parameterValues": []
 }
 EOF
 
-    cat > allure-results/sample-test-3-result.json << 'EOF'
+    cat > allure-results/data/test-cases/test-3-failed.json << 'EOF'
 {
-  "uuid": "test-3",
+  "uid": "test-3",
   "name": "Add item to cart",
   "fullName": "tests.cart.test_add_item",
+  "time": {"start": 1609459250000, "stop": 1609459285000, "duration": 35000},
   "status": "failed",
-  "start": 1609459250000,
-  "stop": 1609459285000,
-  "statusDetails": {
-    "message": "TimeoutError: Timeout 30000ms exceeded waiting for selector",
-    "trace": "Error: Timeout 30000ms exceeded\n    at Timeout._onTimeout (/app/node_modules/playwright/lib/client/timeoutRunner.js:75:20)"
+  "statusMessage": "TimeoutError: Timeout 30000ms exceeded waiting for selector",
+  "statusTrace": "Error: Timeout 30000ms exceeded\n    at Timeout._onTimeout (/app/node_modules/playwright/lib/client/timeoutRunner.js:75:20)",
+  "flaky": false,
+  "newFailed": true,
+  "newBroken": false,
+  "newPassed": false,
+  "retriesCount": 0,
+  "retriesStatusChange": false,
+  "beforeStages": [],
+  "testStage": {
+    "status": "failed",
+    "statusMessage": "TimeoutError: Timeout 30000ms exceeded waiting for selector",
+    "statusTrace": "Error: Timeout 30000ms exceeded\n    at Timeout._onTimeout (/app/node_modules/playwright/lib/client/timeoutRunner.js:75:20)",
+    "steps": [],
+    "attachments": [],
+    "parameters": []
   },
-  "steps": [],
-  "attachments": [],
+  "afterStages": [],
+  "labels": [{"name": "package", "value": "tests.cart"}],
   "parameters": [],
-  "labels": []
+  "links": [],
+  "hidden": false,
+  "retry": false,
+  "source": "test-3-failed.json",
+  "parameterValues": []
 }
 EOF
 
@@ -155,19 +199,19 @@ print_success "Test completed!"
 echo ""
 
 # Check if reports were generated
-if [ -f analysis-report.json ]; then
-    print_success "JSON report generated: analysis-report.json"
+if [ -f results/analysis-report.json ]; then
+    print_success "JSON report generated: results/analysis-report.json"
 fi
 
-if [ -f analysis-report.md ]; then
-    print_success "Markdown report generated: analysis-report.md"
+if [ -f results/analysis-report.md ]; then
+    print_success "Markdown report generated: results/analysis-report.md"
     echo ""
     print_info "Markdown report preview:"
     echo ""
-    head -n 30 analysis-report.md
+    head -n 30 results/analysis-report.md
 fi
 
 echo ""
 print_info "You can view the full reports:"
-print_info "  - JSON: cat analysis-report.json | jq"
-print_info "  - Markdown: cat analysis-report.md"
+print_info "  - JSON: cat results/analysis-report.json | jq"
+print_info "  - Markdown: cat results/analysis-report.md"
